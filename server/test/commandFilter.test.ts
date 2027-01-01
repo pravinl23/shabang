@@ -50,7 +50,7 @@ describe("secret rules, one by one", () => {
     ["redis-cli -a <password>", "redis-cli -a hunter2", "redis-cli ping"],
     ["openssl -pass", "openssl enc -pass pass:hunter2 -in a", "openssl rand -hex 16"],
     ["*PASS* and *PWD* names", "export DB_PASS=hunter2", "export DB_HOST=localhost"],
-    ["random-looking run split by /", "echo wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY", "cd Projects/htn2026/terminal/tests/fixtures"],
+    ["random-looking run split by /", "echo wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY", "cd Projects/shabang/terminal/tests/fixtures"],
   ];
   it.each(cases)("%s", (_rule, secret, fine) => {
     expect(looksSecret(secret)).toBe(true);

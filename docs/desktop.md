@@ -42,7 +42,6 @@ Accessibility permission is checked at launch and while running. Until it is gra
 | Local answer and role-memory persistence | Implemented. |
 | Vision labels for eligible unnamed controls | Integrated experimental path; requires Screen Recording permission and OpenAI configuration. It is not a universal control-recognition claim. |
 | Batch loops, cloud execution, and atomic workflows | Not part of the supported desktop product. Historical/experimental server code may remain in the tree. |
-| Chrome extension | Not a product component; historical code only in attic. |
 
 ## Development references
 

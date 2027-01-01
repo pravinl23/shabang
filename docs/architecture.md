@@ -52,4 +52,3 @@ Desktop state is local and private by default. The current implementation keeps 
 
 The supported product flow is the native desktop pipeline above. The repository still contains experimental server routes for loops, cloud executors, presence, and vision; some have no active desktop caller. They are documented as implementation status in [the server API note](server-api.md), not advertised as user-facing capabilities.
 
-The former Chrome extension and its Playwright suite are historical code under [attic](../attic/README.md), excluded from the workspace and all supported builds.

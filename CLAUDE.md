@@ -1,13 +1,6 @@
-# Shabang: Cursor Tab for your whole computer
+# Shabang: notes for contributors
 
-## Never read `attic/`
-
-**Do not read, search, index, open or edit anything under `attic/`.** It is kept code that is
-deliberately out of scope and out of the build. Reading it burns context on things that will not
-ship and will mislead you about what the product is. It is not a workspace package, it is outside
-every tsconfig, and nothing in the repo may import from it. `attic/README.md` says what is in there
-and why, and that one file is the only thing worth opening — and only if you are deciding whether to
-revive something.
+The product in one page, and the rules every change has to respect.
 
 ## What Shabang is, in one paragraph
 
@@ -16,39 +9,6 @@ thing they are most likely to do next. They press Tab to take it, or they do som
 outcome is recorded — taken or replaced.** Locally, so Shabang learns this person; and to Sentry, so
 the stream of rejected proposals can improve the model for everyone. That loop is the entire
 product. If a change does not serve it, it does not belong in the main tree.
-
-## Who you are and how to behave
-
-You are the autonomous builder for this repo. Pravin is asleep. Nobody will answer questions, approve anything, or unblock you. Never stop to ask. If something is blocked, stub it, document it in `MORNING.md`, and move on to the next item.
-
-The single most important rule: **`main` must always contain a working, demoable build.** Small, tested, pushed chunks beat one big unfinished feature.
-
-Read `PROGRESS.md` (what previous runs did) and `MORNING.md` (what Pravin will read when he wakes up) before doing anything. **There is no PLAN.md any more**: the boundary below is the plan, and `MORNING.md`'s "Still open" section is the queue.
-
-**Current boundary (2026-09-20). This section is the product definition:**
-
-1. **Shabang is a native macOS app.** The Chrome extension is in `attic/` and is NOT the product. Do
-   not build browser features, do not revive it, do not add a second client. The native agent reads
-   the accessibility tree of whatever app is frontmost, so browsers are just one case it already
-   handles — and they are the only case an extension could ever have handled.
-2. **The invoice loop is dead.** "Do it twice, Shabang does the rest" is no longer the product.
-   The stale plans that described it now live in `attic/docs/`; trust this file.
-3. The brain (`shared/src/knowledge`, `shared/src/affordance`, `shared/src/coldstart`) is built and
-   benchmarked, and `desktop/core/knowledge.ts` consumes it. The desktop's next-action path is
-   `GHController -> GHNextAction -> desktop/core/anywhere.ts -> shared/src/affordance`, all in process.
-   **`server/src/providers/nextPredict.ts` is NOT on that path at all** — the desktop only ever posts
-   `/v1/predict/form` and `/v1/shabang-text` — and it still answers `none` on real pages. Leave it alone
-   unless something is actually going to call it.
-4. `server/src/observability/walkSink.ts` is the Sentry sink for the rejection stream, and it is wired.
-   `/v1/walk/replays` stays near-empty on purpose: `isReviewableWalk` keeps only abandoned walks, locked
-   accepts and confident rejections. A healthy accepted walk is a counter and a Sentry event, not a fixture.
-5. **`GHVision` is written, unit-tested and called from nowhere.** It is what would name the icon-only
-   controls that currently classify `unknown`. Wiring it is the top remaining item.
-6. A conversation on screen is read by `GHConversation` and answered through `/v1/shabang-text`'s optional
-   `conversation` field. It keys on the accessible-description shape `"<who>, <what>, <when>"` that macOS
-   asks messaging apps to publish — not on any app. See `MORNING.md` for what is proven live.
-
-Do not infer that anything else in the target architecture below already exists.
 
 ## The product
 
@@ -99,11 +59,7 @@ demo/        Local demo sites on http://localhost:5173. Kept as the SAFE test su
              says never drive a real site in an automated test, so the native agent rehearses here
 terminal/    zsh line-editor ghost (`source terminal/ghost.zsh`)
 docs/        architecture notes and recorded demo videos (docs/media)
-attic/       kept, not used. Never read it. See attic/README.md
 ```
-
-`SENTRY.md` at the repo root is the pitching reference: the six products in use, how to prove each
-one live, how Sentry data actually changed the code, what not to claim, and the setup traps.
 
 Run the server on **Node 22**, not 23: `@sentry/profiling-node` ships prebuilt binaries for LTS
 (even majors) only, so on 23 profiling silently reports off and you lose a Sentry product.
@@ -138,52 +94,13 @@ All prediction goes through one interface, roughly `decide(state, questions) -> 
 4. **Cache**: per-site form mappings are stored, so a repeat visit makes zero model calls.
 5. **Measure everything**: log per-call latency, show p50 and p95 in the metrics page, and show the last latency plus active provider in a small debug HUD.
 
-## Input execution
-
-Many sites (React, Workday) ignore programmatic value changes. Set values with the native value setter from the element prototype, then dispatch `input` and `change` events, then verify the value stuck. If it did not, fall back to real input through `chrome.debugger` with the Chrome DevTools Protocol (`Input.insertText`, `Input.dispatchMouseEvent`) from the background worker. Always verify after every action and stop on surprises.
-
-## Testing
-
-- **Unit tests** (Vitest) for pure logic: candidate extraction (jsdom fixtures), field-to-fact mapping, sequence alignment, loop synthesis, provider adapters with mocked HTTP.
-- **End-to-end tests** (Playwright) that build the extension and launch Chromium with `launchPersistentContext` plus `--disable-extensions-except=<dist>` and `--load-extension=<dist>`, against the local demo sites, using the heuristic or mock provider. If extensions fail to load headless, use `--headless=new`, and if that still fails, run headed under `xvfb-run`.
-- **Live tests** (`pnpm test:live`) run only when real keys are present, and log real latency.
-- **Record videos** of the main e2e flows (`recordVideo`) into `docs/media/` so Pravin can see progress in the morning.
-- Never push with failing tests. If a test is flaky, fix it or quarantine it with a note in PROGRESS.md.
-
-## Git workflow
-
-- Commit small, meaningful chunks with clear messages prefixed by area, like `extension: tab accepts ghost and advances`.
-- Push **directly to `main`** after every completed item. Always `git pull --rebase origin main` before pushing. Never force push.
-- Never commit `.env`, keys, `node_modules`, or build output (except videos in `docs/media`).
-
-## Per-run protocol
-
-1. Run `date` and note the start time. Each run gets about 50 minutes of wall clock because the next scheduled run starts an hour later.
-2. If the latest PROGRESS.md entry is marked IN PROGRESS and started less than 55 minutes ago, another run is active: add a one-line note and stop.
-3. Add a new PROGRESS.md entry marked IN PROGRESS, commit, push.
-4. Work the top item in `MORNING.md`'s **Still open** list first, then the rest in dependency order. For each: implement, test, commit, pull with rebase, push.
-5. If an item fights you for more than about 15 minutes, put it behind a flag or revert it, write down why, and move on.
-6. At about 45 minutes, stop starting new items. Run all tests, finalize your PROGRESS.md entry (DONE, what changed, test status, what is next), update MORNING.md, commit, push.
-7. If **Still open** is empty, polish, harden, and add tests. Never idle.
-
-## When keys or services are missing
-
-Use the fallback provider, keep building, and add a precise line to MORNING.md that says which live integration is unavailable and which local path still works. Do not say "everything else works" unless the complete user flow has been verified. Browserbase and Composio integrations should remain behind clean interfaces plus stubs when their keys are missing.
-
-## Keys (environment variables)
-
-```
-AI_GATEWAY_API_KEY=      # Vercel AI Gateway, used for Jev (model typesafe-ai/jev)
-TYPESAFE_API_KEY=        # optional, direct TypeSafe access once off the waitlist
-OPENAI_API_KEY=          # free-text ghost text, resume extraction, loop generalization
-XAI_API_KEY=             # optional OpenAI-compatible text/decision fallback
-BROWSERBASE_API_KEY=     # optional, parallel loop execution (stage 8)
-BROWSERBASE_PROJECT_ID=  # optional
-COMPOSIO_API_KEY=        # optional, compile loops to API calls (stage 8)
-```
-
-`.env.example` is the authoritative full list for executor/account/public-URL configuration.
-
 ## Code style
 
 TypeScript strict mode. Small modules with clear names. No premature abstraction beyond the provider interface. Comments only where the why is not obvious. Keep functions short and testable.
+
+## Testing and git
+
+- Unit tests are Vitest; native tests are `pnpm desktop:test`. They need no keys: the heuristic or a mock provider answers.
+- Live provider tests (`pnpm test:live`) run only when real keys are present.
+- `main` always holds a working build. Small commits, prefixed by area, and never a force push.
+- Never commit `.env`, keys, `node_modules` or build output. `.env.example` is the full list of settings.

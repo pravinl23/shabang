@@ -147,7 +147,7 @@ extern const NSTimeInterval SBPresenceFreshSeconds;      // 90 s
 - (void)checkHealthWithCompletion:(void (^)(SBServerHealth *_Nullable health, NSString *_Nullable errorCode))completion;
 - (void)fetchPresenceWithCompletion:(void (^)(SBPresence *_Nullable presence, NSString *_Nullable errorCode))completion;
 
-/// One ghost outcome to POST /v1/walk/outcomes, which is the Sentry rejection stream (SENTRY.md).
+/// One ghost outcome to POST /v1/walk/outcomes, which is the Sentry rejection stream (docs/learning-loop.md).
 ///
 /// Fire and forget on purpose: it never blocks a walk, never retries and never surfaces an error, because
 /// losing one telemetry post must never change what the user sees. Every argument is a count, a bucket or a

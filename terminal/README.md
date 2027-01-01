@@ -15,7 +15,7 @@ It is a single zsh file, `ghost.zsh`, with no dependencies beyond `curl` (which 
 2. Add this line to your `~/.zshrc`, **after** any plugin that rebinds Tab (fzf, fzf-tab, zsh-autosuggestions, oh-my-zsh):
 
    ```zsh
-   source /path/to/htn2026/terminal/ghost.zsh
+   source /path/to/shabang/terminal/ghost.zsh
    ```
 
 3. Open a new terminal. Run a couple of commands; the ghost appears on the next empty prompt, and again as you type.

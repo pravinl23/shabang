@@ -126,7 +126,7 @@ system-prompt channel at all — got nothing. Removed. Baseten still scores 100%
 redundant, but the comparison was not trustworthy until it was gone.
 
 Both were found by reading Sentry data rather than by staring at code; the full story is in
-[SENTRY.md](../SENTRY.md) §5.3.
+[learning-loop.md](learning-loop.md).
 
 **Agents invent request fields.** The wire contract is exactly `{ model, state, questions }`, and
 `questions` is a keyed object, not an array. Building a request by guessing produced a 422 and then a

@@ -3,8 +3,8 @@
 ## The short version
 
 ```bash
-git clone https://github.com/pravinl23/htn2026.git
-cd htn2026
+git clone https://github.com/pravinl23/shabang.git
+cd shabang
 cp /path/from/a/teammate/.env .env     # keys, never committed — ask someone for it
 ./install.sh
 ```
@@ -60,8 +60,8 @@ export PATH="$(brew --prefix node@22)/bin:$PATH"
 ## 1. Get the code
 
 ```bash
-git clone https://github.com/pravinl23/htn2026.git
-cd htn2026
+git clone https://github.com/pravinl23/shabang.git
+cd shabang
 ```
 
 ## 2. Keys
@@ -83,7 +83,7 @@ Without them the server still starts and still works, but falls back to `heurist
 no model, canned text. That looks like "the AI stopped working" and is only a missing file.
 
 > **Working in a git worktree?** A new worktree does **not** inherit `.env` or `node_modules`.
-> Symlink the env file: `ln -s /path/to/htn2026/.env .env`
+> Symlink the env file: `ln -s /path/to/shabang/.env .env`
 
 ## 3. Install
 

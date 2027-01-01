@@ -190,7 +190,7 @@ describe("hostile attributes never leave", () => {
           {
             type: "TimeoutError",
             value: "timed out after 2500 ms",
-            stacktrace: { frames: [{ filename: "/Users/pravin/Projects/htn2026/server/src/providers/baseten.ts", lineno: 88, function: "decide" }] },
+            stacktrace: { frames: [{ filename: "/Users/pravin/Projects/shabang/server/src/providers/baseten.ts", lineno: 88, function: "decide" }] },
           },
           { type: "Error", value: `could not fill ${VALUES.email}`, stacktrace: { frames: [] } },
         ],

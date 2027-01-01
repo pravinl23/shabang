@@ -163,7 +163,7 @@ and paces itself; the benchmark run reported **0 requests answered 429**.
 two rows of the benchmark form. Baseten was effectively handed the grader's rubric while Jev — which
 has no system-prompt channel — got nothing. Removed. **Baseten still scores 100%, so the line was
 redundant**, but the comparison was not trustworthy until it was gone. Found while investigating a
-Sentry-surfaced accuracy gap; the full story is in [SENTRY.md](../SENTRY.md) §5.3.
+Sentry-surfaced accuracy gap; the full story is in [learning-loop.md](learning-loop.md).
 
 ---
 

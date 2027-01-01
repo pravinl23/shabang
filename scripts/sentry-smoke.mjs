@@ -12,7 +12,7 @@
  *
  * Rules it keeps, because the whole point is to prove the privacy claim rather than quietly break it:
  *   - It never reads .env and never prints a key, a DSN or an Authorization header. The SERVER loads .env itself.
- *   - Everything it sends is fictional (the "Alex Chen" demo profile from PLAN.md) and lives on example.test.
+ *   - Everything it sends is fictional (the "Alex Chen" demo profile used in every fixture) and lives on example.test.
  *   - It never touches a real website and never submits a real form.
  *   - Node builtins only: no dependency, not even a PNG encoder.
  *

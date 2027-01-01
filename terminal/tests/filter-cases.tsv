@@ -116,5 +116,5 @@ ok	git push origin HEAD:refs/for/main
 ok	git push --dry-run origin main
 ok	git log --author=alex
 ok	cd ~/Library/Developer/Xcode/DerivedData
-ok	cd Projects/htn2026/terminal/tests/fixtures
+ok	cd Projects/shabang/terminal/tests/fixtures
 ok	kubectl -n prod logs deploy/web-7d9f8b6c4-x2k9p
